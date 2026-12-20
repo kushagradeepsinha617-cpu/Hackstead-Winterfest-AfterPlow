@@ -39,6 +39,8 @@ Each of three non-overlapping crew slots can clear East, clear West or stay idle
 
 With Node.js 22.14 or newer, run `npm ci`, then `npm run dev`. Run `npm test` for the simulation and `npm run build` for type checking and the production bundle. For browser tests, run `npx playwright install chromium` and `npx playwright test`.
 
+The simulation tests independently reconstruct all 27 schedules in each of four snow placements. They check both routes at 41 points from 08:00 through 08:40, including the exact plow and job completion times. They also check all four scoring criteria and count tied winners.
+
 [GitHub Actions](https://github.com/kushagradeepsinha617-cpu/Hackstead-Winterfest-AfterPlow/actions) checks the production build, tests layouts from 320 to 1440 pixels, runs automated accessibility checks, deploys to GitHub Pages, and checks the live URL across Chromium, Firefox and WebKit. Each browser test run compares the served MP4 with the committed recording. Chrome also plays and seeks through the video.
 
 ## Credits
