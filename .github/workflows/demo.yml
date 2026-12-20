@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['demo/**', '.github/workflows/demo.yml']
+    paths: ['demo/narrate.py', 'demo/record.mjs', 'demo/script.json']
 permissions:
   contents: read
 jobs:
@@ -60,10 +60,6 @@ jobs:
           ffprobe -v error -show_entries stream=codec_name,width,height,duration -of json artifacts/AfterPlow.mp4 > artifacts/report.json
           cat artifacts/report.json
           node -e "const {streams:s}=require('./artifacts/report.json'); if (s.length !== 2 || s[0].codec_name !== 'h264' || s[1].codec_name !== 'aac' || s[0].duration < 180 || s[0].duration > 300 || Math.abs(s[0].duration-s[1].duration) > 1) throw Error('Invalid demo')"
-          for second in 2 60 125 170 228; do
-            ffmpeg -loglevel error -ss "$second" -i artifacts/AfterPlow.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 "artifacts/frame$second.jpg"
-            base64 -w 3000 "artifacts/frame$second.jpg" | sed "s/^/SHOT$second|/"
-          done
       - uses: actions/upload-artifact@v4
         with:
           name: AfterPlow-demo

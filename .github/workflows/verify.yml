@@ -2,13 +2,13 @@ name: Verify AfterPlow
 on:
   push:
     branches: [main]
-    paths-ignore: ['demo/**', '.github/workflows/demo.yml', '**.md']
+    paths-ignore: ['demo/**', '.github/workflows/demo.yml', '.github/workflows/save-demo.yml', '**.md']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: afterplow-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest

@@ -1,0 +1,48 @@
+name: Save reviewed demo
+on:
+  push:
+    branches: [main]
+    paths: ['demo/reviewed-run.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the reviewed run belongs to the walkthrough workflow on main
+        id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(cat demo/reviewed-run.txt)
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" | jq -e '
+            .path == ".github/workflows/demo.yml" and
+            .head_branch == "main" and
+            .conclusion == "success" and
+            .head_repository.full_name == .repository.full_name' > /dev/null
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.review.outputs.run_id }}
+          name: AfterPlow-demo
+          path: reviewed
+      - name: Commit the reviewed MP4 to the project
+        run: |
+          test -s reviewed/AfterPlow.mp4
+          test "$(stat -c %s reviewed/AfterPlow.mp4)" -lt 95000000
+          mkdir -p public
+          cp reviewed/AfterPlow.mp4 public/AfterPlow.mp4
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/AfterPlow.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "Include the reviewed AfterPlow walkthrough"
+            git push origin HEAD:main
+          fi
+          git log -1 --format="Saved commit %H tree %T"
+          sha256sum public/AfterPlow.mp4
+          du -h public/AfterPlow.mp4
