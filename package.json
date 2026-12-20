@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --experimental-strip-types --test tests/scenario.test.ts",
     "start": "node preview.mjs"
   }
 }
