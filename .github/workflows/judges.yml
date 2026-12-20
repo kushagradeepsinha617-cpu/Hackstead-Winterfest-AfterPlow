@@ -1,0 +1,37 @@
+name: Judges cut under three minutes
+on:
+  push:
+    branches: [main]
+    paths: ['demo/judges.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare FFmpeg
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg fonts-dejavu-core
+      - run: python3 demo/judges.py
+      - name: Check the opening, plow pass, schedule and closing frames
+        run: |
+          for second in 2 46 122 169; do
+            ffmpeg -loglevel error -ss "$second" -i public/AfterPlow-Judges-Under-3-Min.mp4 -frames:v 1 -vf scale=880:-2 -q:v 3 -f mjpeg - | base64 -w 3500 | sed "s|^|SHOT$second\||"
+          done
+      - name: Save only the two new files
+        run: |
+          git diff --exit-code -- public/AfterPlow.mp4 public/AfterPlow.vtt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/AfterPlow-Judges-Under-3-Min.mp4 public/AfterPlow-Judges-Under-3-Min.vtt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add the 2:52 judges cut and matching English captions alongside the full demo"
+            git push origin HEAD:main
+          fi
+          git log -1 --format="Saved commit %H tree %T"
+          sha256sum public/*.mp4
