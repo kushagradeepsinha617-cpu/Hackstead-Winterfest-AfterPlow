@@ -1,0 +1,32 @@
+name: AfterPlow gallery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demo/gallery.mjs']
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node demo/gallery.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AfterPlow-gallery
+          path: artifacts/gallery/
+      - name: Review the public gallery captures
+        run: |
+          for image in artifacts/gallery/*.jpg; do
+            name=$(basename "$image")
+            base64 -w 3500 "$image" | sed "s|^|IMAGE-$name:|"
+          done
