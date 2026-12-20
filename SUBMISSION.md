@@ -14,7 +14,8 @@
 | Description | [Project story, lessons learned and AI disclosure](https://github.com/kushagradeepsinha617-cpu/Hackstead-Winterfest-AfterPlow/blob/main/DEVPOST.md) |
 | Built with | React, TypeScript, Vite, Canvas API, Playwright, GitHub Actions, GitHub Pages, FFmpeg, Kokoro, OpenAI Codex |
 | Cover | [1500 × 1000 JPG](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/gallery/afterplow.jpg) |
-| Recording | [3 minutes 55 seconds, MP4](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [Timed text, WebVTT](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.vtt) |
+| Under 3 min for judges | [2 minutes 52 seconds, MP4](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow-Judges-Under-3-Min.mp4) · [Timed text, WebVTT](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow-Judges-Under-3-Min.vtt) |
+| Full recording | [3 minutes 55 seconds, MP4](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [Timed text, WebVTT](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.vtt) |
 
 ## Screenshots and suggested captions
 
@@ -24,7 +25,7 @@
 
 ## What the judges can verify
 
-[Hackstead lists three criteria](https://hackstead.devpost.com/). The checks below show how to evaluate this project against each one. The timestamps point into the demo.
+[Hackstead lists three criteria](https://hackstead.devpost.com/). The checks below show how to evaluate this project against each one. The timestamps point into the full 3:55 recording.
 
 | Criterion | What to try | Demo |
 | --- | --- | --- |
@@ -37,5 +38,5 @@
 - [ ] Confirm the team information and read the [event rules](https://hackstead.devpost.com/rules).
 - [ ] Review the first-person statements in DEVPOST.md. Keep the description of your own contributions and what Codex generated accurate.
 - [ ] Add the project story, tools, cover, screenshots, app link and repository link.
-- [ ] Upload AfterPlow.mp4 to a supported video host and paste its share link in the video field. [Devpost accepts YouTube, Vimeo or Youku for embedded videos](https://help.devpost.com/article/85-uploading-a-demo-video). A direct MP4 link works in the project story only. The recording already has visible English captions.
+- [ ] Use the recording that matches the event’s time limit. For an under-three-minute field, upload AfterPlow-Judges-Under-3-Min.mp4 to a supported video host and paste its share link in the video field. [Devpost accepts YouTube, Vimeo or Youku for embedded videos](https://help.devpost.com/article/85-uploading-a-demo-video). A direct MP4 link works in the project story only. The recording already has visible English captions.
 - [ ] Preview the entry. Check that a signed-out visitor can see the video and open the app. Submit on Devpost and confirm its submission status.

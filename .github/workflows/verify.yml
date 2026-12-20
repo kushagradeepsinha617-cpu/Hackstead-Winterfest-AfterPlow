@@ -33,9 +33,9 @@ jobs:
       - name: Bundle the video, captions, project story and gallery for Devpost
         id: bundle
         run: |
-          zip -j -q -0 dist/AfterPlow-submission.zip public/AfterPlow.mp4 public/AfterPlow.vtt public/gallery/*.jpg DEVPOST.md SUBMISSION.md
+          zip -j -q -0 dist/AfterPlow-submission.zip public/AfterPlow.mp4 public/AfterPlow.vtt public/AfterPlow-Judges-Under-3-Min.mp4 public/AfterPlow-Judges-Under-3-Min.vtt public/gallery/*.jpg DEVPOST.md SUBMISSION.md
           unzip -t dist/AfterPlow-submission.zip
-          test "$(unzip -Z1 dist/AfterPlow-submission.zip | wc -l)" -eq 8
+          test "$(unzip -Z1 dist/AfterPlow-submission.zip | wc -l)" -eq 10
           echo "sha256=$(sha256sum dist/AfterPlow-submission.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Package the verified app
         uses: actions/upload-pages-artifact@v3

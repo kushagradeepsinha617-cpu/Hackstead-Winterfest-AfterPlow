@@ -18,11 +18,8 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y ffmpeg fonts-dejavu-core
       - run: python3 demo/judges.py
-      - name: Check the opening, plow pass, schedule and closing frames
-        run: |
-          for second in 2 46 122 169; do
-            ffmpeg -loglevel error -ss "$second" -i public/AfterPlow-Judges-Under-3-Min.mp4 -frames:v 1 -vf scale=880:-2 -q:v 3 -f mjpeg - | base64 -w 3500 | sed "s|^|SHOT$second\||"
-          done
+      - name: Check video and audio decode through the final frame
+        run: ffmpeg -v error -xerror -i public/AfterPlow-Judges-Under-3-Min.mp4 -f null -
       - name: Save only the two new files
         run: |
           git diff --exit-code -- public/AfterPlow.mp4 public/AfterPlow.vtt

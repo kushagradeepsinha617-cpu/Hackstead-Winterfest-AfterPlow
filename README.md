@@ -2,7 +2,7 @@
 
 **The road is clear. Is the route?**
 
-[Launch the simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/) · [Watch the demo](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [Read the project story](./DEVPOST.md)
+[Launch the simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/) · [Under 3 min for judges (2:52)](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow-Judges-Under-3-Min.mp4) · [Full demo (3:55)](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [Read the project story](./DEVPOST.md)
 
 AfterPlow is a winter response simulator for Hackstead Winterfest. Compare two clearing schedules in the same fictional neighborhood and see when Maya can reach a warming center after a plow buries a freshly cleared curb ramp.
 
@@ -53,7 +53,7 @@ Ithaca’s account of blocked curb cuts informed the project. [Ithaca Snow Angel
 
 [Submission checklist and judging criteria](./SUBMISSION.md) · [Download the full submission kit](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow-submission.zip) · [English captions](./public/AfterPlow.vtt)
 
-The kit contains the MP4, timed captions, project story, checklist, gallery cover and three screenshots. The [gallery script](./demo/gallery.mjs) captures images from the production build using Playwright.
+The kit contains both MP4s, their timed captions, project story, checklist, gallery cover and three screenshots. The [gallery script](./demo/gallery.mjs) captures images from the production build using Playwright.
 
 ## Reproducing the walkthrough
 

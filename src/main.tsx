@@ -132,7 +132,8 @@ function App() {
         <Sparkles/><div><h2>Why this order?</h2><p>{advice.pass} {advice.instruction} {advice.access} {suggested ? advice.delta : 'Select Suggest schedule to compare this order with your edits.'}</p></div>
       </section>
     </main>
-    <footer className="shell"><span>AfterPlow · Hackstead Winterfest</span><span>Simulation only · All locations and travel conditions are fictional.</span></footer>
+    <footer className="shell"><span>AfterPlow · Hackstead Winterfest</span>
+      <a href="./AfterPlow-Judges-Under-3-Min.mp4" target="_blank" rel="noreferrer"><CirclePlay/>Under 3 min for judges (2:52)</a><span>Simulation only · All locations and travel conditions are fictional.</span></footer>
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => setPanel(null)}
       onClick={e => { if (e.target === dialog.current) close() }}>
       <section className="modal">
