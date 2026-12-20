@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.733
+The road is clear. So why can’t
+Maya get to the warming center?
+
+00:00:04.733 --> 00:00:08.567
+Maya uses a wheelchair.
+Her apartment has lost heat.
+
+00:00:08.567 --> 00:00:12.400
+To reach the warming center,
+she needs East Ramp.
+
+00:00:12.400 --> 00:00:16.133
+Ithaca’s Snow Angels program
+describes a real problem.
+
+00:00:16.133 --> 00:00:20.800
+A passing plow can bury
+a freshly cleared curb ramp.
+
+00:00:20.800 --> 00:00:24.533
+AfterPlow lets coordinators
+test the order of work.
+
+00:00:24.533 --> 00:00:29.200
+Here’s the same fictional neighborhood
+and the same storm, twice.
+
+00:00:29.200 --> 00:00:36.000
+One plow clears Main Street at 8:15. One
+sidewalk crew needs ten minutes per ramp.
+
+00:00:36.000 --> 00:00:42.533
+Schedule A starts at East Ramp. Schedule
+B starts at West Ramp by the bus stop.
+
+00:00:42.533 --> 00:00:48.933
+At 8:10, Maya can get through on the left.
+On the right, West Stop has a clear route.
+
+00:00:48.933 --> 00:00:51.792
+There’s a warning above the original map.
+
+00:00:51.792 --> 00:00:55.467
+East Ramp just opened,
+and the plow is coming.
+
+00:00:55.467 --> 00:00:58.800
+Watch the orange truck.
+It clears the road and
+
+00:00:58.800 --> 00:01:02.133
+pushes a bank of snow right across the ramp.
+
+00:01:02.133 --> 00:01:06.394
+Maya’s route closes again.
+On the left, both journeys are blocked.
+
+00:01:06.394 --> 00:01:10.267
+On the right, the bus stop
+still has a connection.
+
+00:01:10.267 --> 00:01:16.800
+Follow Maya traces how far she can get at
+the selected time. The dot previews a route.
+
+00:01:16.800 --> 00:01:20.800
+After the pass, the crew
+heads west in schedule A.
+
+00:01:20.800 --> 00:01:23.600
+In B, the crew tackles East Ramp.
+
+00:01:23.600 --> 00:01:27.567
+At 8:25, Maya has a clear
+route on the right.
+
+00:01:27.567 --> 00:01:31.533
+The original crew still
+needs to return to East Ramp.
+
+00:01:31.533 --> 00:01:34.565
+Look at the gap in the first timeline.
+
+00:01:34.565 --> 00:01:38.733
+Maya got five minutes of access,
+then lost it for twenty.
+
+00:01:38.733 --> 00:01:42.803
+The new plan makes her wait
+longer for that first opening.
+
+00:01:42.803 --> 00:01:46.133
+But it gives her lasting
+access ten minutes earlier.
+
+00:01:46.133 --> 00:01:49.333
+At 8:40, both maps have two open routes.
+
+00:01:49.333 --> 00:01:53.733
+If we only checked the final map,
+we’d miss the difference.
+
+00:01:53.733 --> 00:01:57.333
+AfterPlow counts every minute
+each journey is blocked.
+
+00:01:57.333 --> 00:02:02.733
+Two routes blocked for five minutes add
+up to ten disconnected journey-minutes.
+
+00:02:02.733 --> 00:02:07.977
+Under the original plan, Maya’s
+route is blocked for thirty minutes.
+
+00:02:07.977 --> 00:02:12.267
+West Stop is blocked for twenty-five.
+Together, that’s fifty-five.
+
+00:02:12.267 --> 00:02:18.400
+Reversing the order cuts disruption
+to thirty-five and saves a return trip.
+
+00:02:18.400 --> 00:02:21.467
+This metric measures
+simulated route availability.
+
+00:02:21.467 --> 00:02:27.200
+Let’s edit the second slot. What happens
+if the crew skips East Ramp entirely?
+
+00:02:27.200 --> 00:02:34.200
+Now only one route is open at the end. Even
+with time to spare, Maya has no way through.
+
+00:02:34.200 --> 00:02:36.788
+Suggest schedule evaluates every assignment.
+
+00:02:36.788 --> 00:02:43.000
+Three choices in each of three slots
+give us twenty-seven possible plans.
+
+00:02:43.000 --> 00:02:48.600
+Here’s the proposed order and its
+impact on Maya’s route. Let’s apply it.
+
+00:02:48.600 --> 00:02:54.441
+What if the plow deposits snow
+on West Ramp instead? Now the optimizer
+
+00:02:54.441 --> 00:02:58.933
+recommends East first. The original
+schedule matches its disruption score.
+
+00:02:58.933 --> 00:03:02.992
+With snow on both ramps,
+changing the order alone
+
+00:03:02.992 --> 00:03:06.600
+can’t prevent another blockage.
+The score stays tied.
+
+00:03:06.600 --> 00:03:13.000
+Reset brings back the original storm.
+We can rewind and inspect either crossing.
+
+00:03:13.000 --> 00:03:16.000
+AfterPlow uses React, TypeScript and Vite.
+
+00:03:16.000 --> 00:03:21.000
+Each event updates a graph
+of sidewalks, crossings and ramps.
+
+00:03:21.000 --> 00:03:24.267
+The engine searches outward
+from the warming center
+
+00:03:24.267 --> 00:03:27.533
+to find which starting
+points are still connected.
+
+00:03:27.533 --> 00:03:31.431
+This simulation uses explicit
+snow placement rules.
+
+00:03:31.431 --> 00:03:37.000
+Real deployment would require local
+crew times and field observations.
+
+00:03:37.000 --> 00:03:42.903
+The entrant chose the scenario
+and comparison goals. OpenAI Codex generated
+
+00:03:42.903 --> 00:03:47.733
+the implementation, tests and walkthrough.
+The narration is synthetic.
+
+00:03:47.733 --> 00:03:51.940
+A crew can finish its job
+and still leave someone stranded.
+
+00:03:51.940 --> 00:03:55.000
+After the plow passes, can Maya get there?

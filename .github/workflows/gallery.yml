@@ -24,9 +24,3 @@ jobs:
         with:
           name: AfterPlow-gallery
           path: artifacts/gallery/
-      - name: Review the public gallery captures
-        run: |
-          for image in artifacts/gallery/*.jpg; do
-            name=$(basename "$image")
-            base64 -w 3500 "$image" | sed "s|^|IMAGE-$name:|"
-          done

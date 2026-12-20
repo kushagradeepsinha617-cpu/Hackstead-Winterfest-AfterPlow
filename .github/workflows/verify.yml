@@ -2,7 +2,7 @@ name: Verify AfterPlow
 on:
   push:
     branches: [main]
-    paths-ignore: ['demo/**', '.github/workflows/demo.yml', '.github/workflows/save-demo.yml', '**.md']
+    paths-ignore: ['demo/**', '.github/workflows/demo.yml', '.github/workflows/save-demo.yml', '.github/workflows/gallery.yml', 'README.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      kit: ${{ steps.bundle.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,6 +30,13 @@ jobs:
           path: |
             artifacts/
             test-results/
+      - name: Bundle the video, captions, project story and gallery for Devpost
+        id: bundle
+        run: |
+          zip -j -q -0 dist/AfterPlow-submission.zip public/AfterPlow.mp4 public/AfterPlow.vtt public/gallery/*.jpg DEVPOST.md SUBMISSION.md
+          unzip -t dist/AfterPlow-submission.zip
+          test "$(unzip -Z1 dist/AfterPlow-submission.zip | wc -l)" -eq 8
+          echo "sha256=$(sha256sum dist/AfterPlow-submission.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Package the verified app
         uses: actions/upload-pages-artifact@v3
         with:
@@ -51,12 +60,16 @@ jobs:
       - name: Verify public entry and bundled assets
         env:
           SITE: ${{ steps.deployment.outputs.page_url }}
+          KIT_SHA: ${{ needs.verify.outputs.kit }}
         run: |
           curl --fail --silent --show-error --retry 5 --retry-all-errors "$SITE" > page.html
           entry=$(grep -oE 'src="[^"]+\.js"' page.html | head -1 | cut -d'"' -f2)
           test -n "$entry"
           curl --fail --silent --show-error --retry 5 --retry-all-errors "$SITE${entry#./}" -o client.js
           grep -q 'Compare clearing schedules' client.js
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "${SITE}AfterPlow-submission.zip?version=${GITHUB_SHA}" -o kit.zip
+          test "$(sha256sum kit.zip | cut -d' ' -f1)" = "$KIT_SHA"
+          unzip -t kit.zip
   live-check:
     needs: publish
     runs-on: ubuntu-24.04

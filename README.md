@@ -6,6 +6,8 @@
 
 AfterPlow is a winter response simulator for Hackstead Winterfest. Compare two clearing schedules in the same fictional neighborhood and see when Maya can reach a warming center after a plow buries a freshly cleared curb ramp.
 
+[![Same storm at 08:15. The road has opened, East Ramp is blocked and the revised plan keeps West Stop connected.](./public/gallery/01-plow-pass.jpg)](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/)
+
 ## Try it
 
 1. The comparison opens at **08:12**. Press Play and watch the truck at 08:15. The road opens as Maya’s route closes in schedule A.
@@ -44,6 +46,12 @@ With Node.js 22.14 or newer, run `npm ci`, then `npm run dev`. Run `npm test` fo
 I selected the winter crossing scenario, Maya’s story and the comparison goals. OpenAI Codex generated the code, tests, workflows, documentation and demo capture scripts from that brief. The [walkthrough](./demo/script.json) uses Playwright to record the app, FFmpeg to encode the video and Kokoro to generate the English narration. Fonts are Inter and Space Grotesk via Fontsource. Icons are from Lucide.
 
 Ithaca’s account of blocked curb cuts informed the project. [Ithaca Snow Angels](https://www.cityofithacany.gov/703/Ithaca-Snow-Angels)
+
+## Hackstead materials
+
+[Submission checklist and judging criteria](./SUBMISSION.md) · [Download the full submission kit](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow-submission.zip) · [English captions](./public/AfterPlow.vtt)
+
+The kit contains the MP4, timed captions, project story, checklist, gallery cover and three screenshots. The [gallery script](./demo/gallery.mjs) captures images from the production build using Playwright.
 
 ## Reproducing the walkthrough
 
