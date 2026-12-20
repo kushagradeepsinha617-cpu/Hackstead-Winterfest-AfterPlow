@@ -6,12 +6,12 @@ AfterPlow is a winter response simulator built for Hackstead Winterfest. Compare
 
 ## Try it locally
 
-Run `npm start` with Node.js 22 or newer, then open http://127.0.0.1:4173. Run `npm test` to check the simulation. The app has no third-party runtime dependencies.
+Use Node.js 22.14 or newer. Run `npm ci`, then `npm run dev` and open the URL printed by Vite. Run `npm test` to check the simulator, and `npm run build` to type-check and bundle the React interface.
 
 ## Demo
 
 1. Play the original schedule until the road plow passes at 08:15. East Ramp closes again.
-2. Select **Follow Maya** to track her route. Select **Suggest schedule** to move West Ramp ahead of East.
+2. Select **Follow Maya** to track her route. Schedule B starts with the recommendation. Use **Edit schedule** to try another order and **Suggest schedule** to compare it with the optimum.
 3. Scrub through both plans. The revised plan reduces disconnected journey-minutes from 55 to 35 and avoids one repeated clearing job. Maya first gets a brief opening at 08:10 in the original plan and lasting access at 08:25 in the revised plan.
 
 ## Model

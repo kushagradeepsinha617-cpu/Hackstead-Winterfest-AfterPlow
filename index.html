@@ -1,84 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5f6">
-  <meta name="description" content="Compare winter response schedules and see when step-free routes to a warming center reopen.">
-  <title>AfterPlow — Winter response simulator</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
-</head>
-<body>
-  <a class="skip" href="#simulator">Skip to simulation</a>
-  <header class="mast"><div class="shell mast-inner">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">❋</span> AfterPlow</a>
-    <span class="edition">WINTER RESPONSE SIMULATOR</span>
-    <a class="about-link" href="#about">About this model</a>
-  </div></header>
-
-  <main id="simulator" class="shell">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <div class="location"><span></span> NORTHFIELD <span class="divider">/</span> FICTIONAL SCENARIO</div>
-        <h1 id="title">The road is clear.<br><em>Is the route?</em></h1>
-        <p>A plow can clear a road and bury the curb ramp beside it. Try a different crew schedule and see when Maya can reach the warming center.</p>
-      </div>
-      <aside class="brief">
-        <h2>Storm briefing</h2>
-        <dl><div><dt>Scheduled plow pass</dt><dd>08:15</dd></div><div><dt>Pedestrian crew</dt><dd>1 crew · 10 min per job</dd></div><div><dt>Modeled journeys</dt><dd>2 to the warming center</dd></div></dl>
-      </aside>
-    </section>
-
-    <section class="workspace" aria-labelledby="compare-heading">
-      <div class="work-head">
-        <div><h2 id="compare-heading">Compare schedules</h2><p>Same storm. Same crew. Different order.</p></div>
-        <div class="actions"><button type="button" id="follow" aria-pressed="false">◎ Follow Maya</button><button type="button" class="primary" id="suggest">Suggest schedule <span aria-hidden="true">↗</span></button></div>
-      </div>
-      <div class="timeline">
-        <button class="play" type="button" id="play">▶ Play</button>
-        <div class="track"><label class="sr-only" for="time">Simulation time after 08:00, in minutes</label><input id="time" type="range" min="0" max="40" step="1" value="0">
-          <div class="time-ticks"><span>08:00</span><button type="button" id="jump">08:15 plow pass</button><span>08:40</span></div>
-        </div>
-        <output id="clock" for="time">08:00</output>
-        <button class="reset" type="button" id="reset">Reset</button>
-      </div>
-      <div class="map-grid">
-        <article class="plan" aria-labelledby="original-title">
-          <header><span class="plan-letter">A</span><div><h3 id="original-title">Original schedule</h3><p>Clear East Ramp first</p></div><span class="road" id="road-a"></span></header>
-          <canvas id="map-a" role="img"></canvas>
-          <div class="snapshot" id="snapshot-a"></div>
-          <div class="map-note" id="note-a"></div>
-        </article>
-        <article class="plan revised" aria-labelledby="revised-title">
-          <header><span class="plan-letter">B</span><div><h3 id="revised-title">Revised schedule</h3><p id="schedule-summary">Edit the crew’s job order</p></div><span class="road" id="road-b"></span></header>
-          <canvas id="map-b" role="img"></canvas>
-          <div class="snapshot" id="snapshot-b"></div>
-          <div class="map-note" id="note-b"></div>
-        </article>
-      </div>
-      <p class="legend"><span><i class="open"></i> Step-free route available</span><span><i class="blocked"></i> Route blocked</span><span><i class="fixed"></i> Scheduled plow pass</span></p>
-    </section>
-
-    <section class="details" aria-label="Schedule and outcomes">
-      <article class="detail">
-        <h2>Edit the crew schedule</h2>
-        <p>The plow always passes at 08:15. Choose a job for each crew slot.</p>
-        <div id="slots" class="slots"></div>
-        <p id="recommendation" class="recommendation" role="status">Try the suggested order or assign jobs yourself.</p>
-      </article>
-      <article class="detail">
-        <h2>Outcomes at 08:40</h2>
-        <p>Totals cover the full scenario. Scrub the timeline to see individual interruptions.</p>
-        <div id="comparison"></div>
-      </article>
-    </section>
-    <section id="about" class="about">
-      <h2>About this model</h2>
-      <p>Northfield and its journeys are fictional. This scenario assumes the road plow pushes snow onto East Ramp at 08:15. The simulator checks for complete step-free paths after each scheduled event and compares feasible crew schedules.</p>
-      <p><strong>Disconnected journey-minutes</strong> add up the minutes each modeled journey is blocked. They measure route disruption in this scenario. Real conditions and crew times require field observations.</p>
-    </section>
-  </main>
-  <footer><div class="shell"><strong>AfterPlow</strong><span>Hackstead Winterfest · Winter Emergency Services</span></div></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#142536" />
+    <meta name="description" content="Compare snow-clearing schedules and follow Maya's step-free journey to a warming center in a fictional winter storm." />
+    <title>AfterPlow · Winter response simulator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
 </html>
