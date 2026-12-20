@@ -19,3 +19,19 @@ jobs:
       - run: npm test
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - run: npx playwright test
+      - name: Capture rendered app for visual review
+        if: always()
+        run: |
+          for width in 1440 390; do
+            if [ -f "artifacts/view-$width.jpg" ]; then
+              base64 -w 3000 "artifacts/view-$width.jpg" | sed "s/^/SHOT$width|/"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-review
+          path: |
+            artifacts/
+            test-results/
