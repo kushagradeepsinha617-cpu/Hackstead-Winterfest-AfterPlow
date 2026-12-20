@@ -192,7 +192,7 @@ export function renderScene(canvas: HTMLCanvasElement, result: Result, time: num
   c.drawImage(staticLayer.get(canvas)!, 0, 0, width, height)
   const state = frameAt(result, time)
   const active = crewAt(result, time)
-  const x = (time / plow) * crossings.east
+  const x = 38 + (time / plow) * (crossings.east - 38)
   if (state.road) box(c, 0, 153, width, 54, '#637788')
   else box(c, 0, 153, x, 54, '#8195a6')
   line(c, [[0, 180], [660, 180]], '#ffedb8', 2, [13, 11])
@@ -202,7 +202,7 @@ export function renderScene(canvas: HTMLCanvasElement, result: Result, time: num
     const left = side === 'west'
     const open = state.connected[side]
     const origin = left ? 116 : 554
-    const path: Point[] = [[origin, 276], [cx, 276], [cx, 122], [330, 122], [330, 101]]
+    const path: Point[] = [[origin, 276], [cx, 276], [cx, 122], [330, 122]]
     if (follow && left) c.globalAlpha = .22
     line(c, path, '#ffffff', 11)
     line(c, path, open ? '#008772' : '#ce423b', 6, open ? [] : [8, 7])
@@ -225,6 +225,8 @@ export function renderScene(canvas: HTMLCanvasElement, result: Result, time: num
     c.globalAlpha = 1
     if (active?.ramp === side) worker(c, cx + (left ? 30 : -30), 230)
   }
+  line(c, [[330, 122], [330, 101]], '#fff', 11)
+  line(c, [[330, 122], [330, 101]], '#008772', 6)
   if (x < width + 40) {
     truck(c, x)
     for (let i = 0; i < 22; i++) {

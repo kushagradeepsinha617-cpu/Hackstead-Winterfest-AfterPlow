@@ -23,7 +23,7 @@ jobs:
       - name: Capture rendered app for visual review
         if: always()
         run: |
-          for width in 1440 390; do
+          for width in 1440 320 follow; do
             if [ -f "artifacts/view-$width.jpg" ]; then
               base64 -w 3000 "artifacts/view-$width.jpg" | sed "s/^/SHOT$width|/"
             fi
@@ -35,3 +35,21 @@ jobs:
           path: |
             artifacts/
             test-results/
+      - name: Package the verified app
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

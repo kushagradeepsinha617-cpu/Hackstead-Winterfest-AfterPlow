@@ -25,6 +25,7 @@ export function Neighborhood({ letter, result, time, follow, suggested, inspect 
     if (follow) setFocus('east')
     setZoom(1)
   }, [follow])
+  const conflict = result.frames.find(event => event.time > time && event.reblocked.length > 0)
   const plan = letter === 'A' ? 'Original schedule' : 'Revised schedule'
   const side = follow ? 'east' : focus
   const status = (route: Ramp) => frame.connected[route] ? 'Open' : 'Blocked'
@@ -35,13 +36,18 @@ export function Neighborhood({ letter, result, time, follow, suggested, inspect 
       <span className={'letter ' + letter}>{letter}</span>
       <h3>{plan}</h3>
       {letter === 'B' && <span className="suggested">{suggested ? 'Suggested' : 'Custom'}</span>}
+      {conflict && <button className="conflict" onClick={() => inspect(conflict.reblocked[0])}>
+        Closes at {clock(conflict.time)}
+      </button>}
       <span className="route-count">{Number(frame.connected.west) + Number(frame.connected.east)}/2 open</span>
     </header>
     <div className="viewport">
       <div className="terrain" style={{ transform: 'scale(' + zoom + ')', transformOrigin: (side === 'east' ? '76%' : '24%') + ' 53%' }}>
         <canvas ref={canvas} role="img" aria-label="Snow clearing map" />
         <span className="poi center"><Flame aria-hidden="true"/>Warming center</span>
-        <span className="street">MAIN ST</span>
+        {follow && <span key={frame.connected.east ? 'open' : 'closed'} aria-hidden="true"
+          className={'tracer ' + (frame.connected.east ? 'full-trip' : 'to-crossing')}/>}
+        <span className="street" style={{left: time < 5 ? '50%' : '11%'}}>{frame.road ? 'ROAD CLEAR' : 'MAIN ST'}</span>
         {(['east', 'west'] as Ramp[]).map(route =>
           <div key={route} className={follow && route === 'west' ? 'dim' : ''}>
             <button className={'poi origin ' + route} onClick={() => inspect(route)}
@@ -49,7 +55,7 @@ export function Neighborhood({ letter, result, time, follow, suggested, inspect 
               {route === 'east' ? <Accessibility/> : <BusFront/>}{routeName(route)}
             </button>
             <button className={'map-ramp ' + route} onClick={() => inspect(route)}
-              onPointerEnter={() => { if (zoom === 1) setFocus(route) }}
+              onFocus={() => { if (zoom > 1 && !follow) setFocus(route) }}
               aria-label={names[route] + ' ' + status(route) + '. Inspect ramp'}>
               <span>{names[route]}</span>
             </button>

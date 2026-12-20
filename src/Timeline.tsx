@@ -51,7 +51,11 @@ export function Timeline({ time, setTime, playing, setPlaying, reset }: Timeline
     <div className="scrub">
       <input type="range" aria-label="Simulation time" min="0" max={end} step="1" value={Math.floor(time)}
         aria-valuetext={clock(time)} onChange={e => seek(e.currentTarget.valueAsNumber)}
-        style={{ backgroundSize: (Math.floor(time) / end * 100) + '% 4px' }}/>
+        style={{ backgroundSize: (Math.floor(time) / end * 100) + '% 4px, 100% 4px' }}/>
+      <div className="rail-marks" aria-hidden="true">
+        {[10, plow, 25, 35].map(minute => <i key={minute} className={minute === plow ? 'passes' : ''}
+          style={{ left: minute / end * 100 + '%' }}/>)}
+      </div>
       <div className="ticks">
         <button onClick={() => seek(0)}>08:00</button>
         <button className="pass" style={{ left: plow / end * 100 + '%' }} onClick={() => seek(plow)}><Truck/> 08:15 plow pass</button>

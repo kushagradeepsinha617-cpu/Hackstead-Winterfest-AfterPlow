@@ -89,7 +89,7 @@ function App() {
           <Neighborhood letter="B" result={b} time={time} follow={follow} suggested={suggested} inspect={show}/>
         </div>
         <Timeline time={time} setTime={setTime} playing={playing} setPlaying={setPlaying} reset={reset}/>
-        {follow && <div className="sheet follow"><Journey a={a} b={b} time={time} route="east"/></div>}
+        {follow && <div className="sheet follow"><p className="trace-key">The blue dot traces Maya’s route as far as she can go at the selected time.</p><Journey a={a} b={b} time={time} route="east"/></div>}
       </section>
       <div className="analysis">
         <section className="sheet editor" ref={editor} tabIndex={-1} aria-labelledby="edit-title">
