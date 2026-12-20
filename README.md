@@ -2,26 +2,49 @@
 
 **The road is clear. Is the route?**
 
-[Open the live simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/)
+[Launch the simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/) · [Watch the demo](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [Read the project story](./DEVPOST.md)
 
-AfterPlow is a winter response simulator built for Hackstead Winterfest. Compare two clearing schedules in the same fictional neighborhood and see when Maya can reach a warming center after a plow buries a recently cleared curb ramp.
+AfterPlow is a winter response simulator for Hackstead Winterfest. Compare two clearing schedules in the same fictional neighborhood and see when Maya can reach a warming center after a plow buries a freshly cleared curb ramp.
 
-## Try it locally
+## Try it
 
-Use Node.js 22.14 or newer. Run `npm ci`, then `npm run dev` and open the URL printed by Vite. Run `npm test` to check the simulator, and `npm run build` to type-check and bundle the React interface.
+1. The comparison opens at **08:12**. Press Play and watch the truck at 08:15. The road opens as Maya’s route closes in schedule A.
+2. Choose **Follow Maya** to trace her step-free path and compare the times it first opens, closes and stays open.
+3. Choose **Edit schedule** to test other assignments in B. Try leaving the 08:15 slot idle, then use **Suggest schedule** to see and apply the best order.
+4. Change where the plow leaves snow. A second storm can change which ramp to clear first. Reset restores East Ramp as the landing zone and rewinds to 08:00.
 
-## Demo
+Use the arrow keys on the time slider for one-minute steps. Home and End jump to the start and finish. The maps have text alternatives, and the tracer respects reduced-motion settings.
 
-1. Play the original schedule until the road plow passes at 08:15. East Ramp closes again.
-2. Select **Follow Maya** to track her route. Schedule B starts with the recommendation. Use **Edit schedule** to try another order and **Suggest schedule** to compare it with the optimum.
-3. Scrub through both plans. The revised plan reduces disconnected journey-minutes from 55 to 35 and avoids one repeated clearing job. Maya first gets a brief opening at 08:10 in the original plan and lasting access at 08:25 in the revised plan.
+## What the default scenario shows
 
-## Model
+| Measure | A · Original | B · Suggested |
+|---|---:|---:|
+| Disconnected journey-minutes | 55 | 35 |
+| Repeat clearing jobs | 1 | 0 |
+| Maya’s first opening | 08:10 | 08:25 |
+| Maya’s lasting access | 08:35 | 08:25 |
+| Routes open at 08:40 | 2/2 | 2/2 |
 
-The simulation processes scheduled events and checks connectivity between the journey origins and the warming center after each event. The optimizer evaluates valid assignments of the two ramp jobs to three crew slots. It minimizes cumulative disconnected journey-minutes, then repeat jobs, then the time when all journeys are restored.
+Northfield is fictional. One crew takes ten minutes per job. A plow passes at 08:15. Snow placement, crew times and the two journeys are explicit assumptions. The metric sums the minutes that each modeled origin lacks a step-free path to the warming center. It does not estimate exposure, ridership or health risk.
 
-Northfield, Maya, crew duration, and snow displacement are modeled assumptions. A disconnected journey-minute measures modeled route availability, and the prototype has no municipal dispatch integration.
+## Implementation
 
-The project concept and demo direction were developed with the entrant. OpenAI Codex generated the simulation code, interface, automated tests, and project documentation from the agreed specification.
+The [event engine](./src/simulation.ts) updates a pedestrian graph at every clearing completion and plow pass. One traversal from the warming center identifies which origins are connected. A shared playback clock reads the resulting history for both maps, including after a backward scrub.
 
-The physical problem was documented by [Ithaca Snow Angels](https://www.cityofithacany.gov/703/Ithaca-Snow-Angels).
+Each of three non-overlapping crew slots can clear East, clear West or stay idle. The planner evaluates all 27 assignments. It minimizes total disconnected journey-minutes, breaking ties by repeat clearings, time to full restoration and total assignments. React and TypeScript drive the controls, and the neighborhood is drawn with the Canvas API.
+
+## Run and verify
+
+With Node.js 22.14 or newer, run `npm ci`, then `npm run dev`. Run `npm test` for the simulation and `npm run build` for type checking and the production bundle. For browser tests, run `npx playwright install chromium` and `npx playwright test`.
+
+[GitHub Actions](https://github.com/kushagradeepsinha617-cpu/Hackstead-Winterfest-AfterPlow/actions) checks the production build, tests layouts from 320 to 1440 pixels, runs automated accessibility checks, deploys to GitHub Pages, and checks the live URL across Chromium, Firefox and WebKit. Each browser test run compares the served MP4 with the committed recording. Chrome also plays and seeks through the video.
+
+## Credits
+
+I selected the winter crossing scenario, Maya’s story and the comparison goals. OpenAI Codex generated the code, tests, workflows, documentation and demo capture scripts from that brief. The [walkthrough](./demo/script.json) uses Playwright to record the app, FFmpeg to encode the video and Kokoro to generate the English narration. Fonts are Inter and Space Grotesk via Fontsource. Icons are from Lucide.
+
+Ithaca’s account of blocked curb cuts informed the project. [Ithaca Snow Angels](https://www.cityofithacany.gov/703/Ithaca-Snow-Angels)
+
+## Reproducing the walkthrough
+
+The [recording workflow](./.github/workflows/demo.yml) builds the app, renders the script with Kokoro, and captures timed Playwright interactions. It validates the MP4 and saves it as a GitHub Actions artifact. To replace the video after review, put the successful main-branch walkthrough run ID in [reviewed-run.txt](./demo/reviewed-run.txt). The save workflow verifies that run before committing its MP4 under `public/`. Run the Verify AfterPlow workflow to publish an updated video.

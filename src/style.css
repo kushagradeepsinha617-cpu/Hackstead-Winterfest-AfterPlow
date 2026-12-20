@@ -315,3 +315,15 @@ dialog::backdrop { background: #0c213b91; }
   .restart { min-width: 27px; }
   .scrub { min-width: 0; }
 }
+
+nav a.demo-link { gap: 6px; }
+@media (max-width: 580px) {
+  nav a.demo-link span { display: none; }
+  nav a.demo-link svg { width: 19px; }
+  nav { gap: 3px; }
+  nav a { min-width: 29px; }
+}
+@media (max-width: 359px) {
+  nav button { font-size: 11px; }
+  nav button svg { display: none; }
+}

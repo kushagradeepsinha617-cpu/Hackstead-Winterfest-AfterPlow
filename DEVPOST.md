@@ -4,7 +4,7 @@
 
 AfterPlow lets winter response teams compare snow-clearing schedules and see when a wheelchair user can reach a warming center.
 
-[Try the simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/) · [View the code](https://github.com/kushagradeepsinha617-cpu/Hackstead-Winterfest-AfterPlow)
+[Try the simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/) · [Watch the 3:55 demo](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/AfterPlow.mp4) · [View the code](https://github.com/kushagradeepsinha617-cpu/Hackstead-Winterfest-AfterPlow)
 
 ## Inspiration
 

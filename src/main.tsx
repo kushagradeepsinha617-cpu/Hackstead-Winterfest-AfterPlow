@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Accessibility, ArrowDown, ArrowRight, Check, CircleHelp, Clock3, Github, MapPin, Settings2, Snowflake, Sparkles, Truck, X } from 'lucide-react'
+import { Accessibility, ArrowDown, ArrowRight, Check, CircleHelp, Clock3, Github, MapPin, CirclePlay, Settings2, Snowflake, Sparkles, Truck, X } from 'lucide-react'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
@@ -65,6 +65,7 @@ function App() {
       <span className="brand-desc">Winter response simulator</span>
       <nav aria-label="Project">
         <button onClick={() => show('about')}><CircleHelp/> How it works</button>
+        <a className="demo-link" href="./AfterPlow.mp4" target="_blank" rel="noreferrer" aria-label="Watch demo"><CirclePlay/><span>Watch demo</span></a>
         <a href={github} target="_blank" rel="noreferrer" aria-label="Source on GitHub"><Github/></a>
       </nav>
     </div></header>

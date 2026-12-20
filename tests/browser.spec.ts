@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -95,3 +97,37 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.getByRole('dialog')).toBeInViewport()
   })
 }
+
+test('the walkthrough link serves the reviewed video and supports playback', async ({ page, request, browserName }) => {
+  await openApp(page)
+  const demo = page.getByRole('link', { name: 'Watch demo' })
+  await expect(demo).toHaveAttribute('href', './AfterPlow.mp4')
+  const url = await demo.evaluate((link: HTMLAnchorElement) => link.href)
+  const response = await request.get(url)
+  expect(response.ok()).toBeTruthy()
+  expect(response.headers()['content-type']).toContain('video/mp4')
+  const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
+  expect(digest(await response.body())).toBe(digest(readFileSync('public/AfterPlow.mp4')))
+
+  // GitHub's Chrome has the H.264 decoder. Other Playwright builds may lack this codec.
+  if (browserName !== 'chromium' || !process.env.CI) return
+  const playback = await page.evaluate(async src => {
+    const video = document.createElement('video')
+    video.muted = true
+    video.playsInline = true
+    document.body.append(video)
+    video.src = src
+    await video.play()
+    await new Promise<void>((resolve, reject) => {
+      video.onseeked = () => resolve()
+      video.onerror = () => reject(new Error('Demo seek failed'))
+      video.currentTime = 60
+    })
+    video.pause()
+    return { width: video.videoWidth, height: video.videoHeight, duration: video.duration, time: video.currentTime }
+  }, url)
+  expect([playback.width, playback.height]).toEqual([1600, 900])
+  expect(playback.time).toBeGreaterThanOrEqual(59.9)
+  expect(playback.duration).toBeGreaterThanOrEqual(180)
+  expect(playback.duration).toBeLessThanOrEqual(300)
+})
