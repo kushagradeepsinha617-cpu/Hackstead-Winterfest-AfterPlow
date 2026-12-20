@@ -1,0 +1,126 @@
+[
+  {
+    "cue": "intro",
+    "caption": "The road is clear. So why can’t Maya get to the warming center?"
+  },
+  {
+    "cue": "who",
+    "caption": "Maya uses a wheelchair. Her apartment has lost heat. To reach the warming center, she needs East Ramp."
+  },
+  {
+    "cue": "why",
+    "caption": "Ithaca’s Snow Angels program describes a real problem. A passing plow can bury a freshly cleared curb ramp."
+  },
+  {
+    "cue": "start",
+    "caption": "AfterPlow lets coordinators test the order of work. Here’s the same fictional neighborhood and the same storm, twice."
+  },
+  {
+    "cue": "plan",
+    "caption": "One plow clears Main Street at 8:15. One sidewalk crew needs ten minutes per ramp."
+  },
+  {
+    "cue": "orig",
+    "caption": "Schedule A starts at East Ramp. Schedule B starts at West Ramp by the bus stop."
+  },
+  {
+    "cue": "first",
+    "caption": "At 8:10, Maya can get through on the left. On the right, West Stop has a clear route."
+  },
+  {
+    "cue": "warning",
+    "caption": "There’s a warning above the original map. East Ramp just opened, and the plow is coming."
+  },
+  {
+    "cue": "plow",
+    "caption": "Watch the orange truck. It clears the road and pushes a bank of snow right across the ramp."
+  },
+  {
+    "cue": "reblocked",
+    "caption": "Maya’s route closes again. On the left, both journeys are blocked. On the right, the bus stop still has a connection."
+  },
+  {
+    "cue": "follow",
+    "caption": "Follow Maya traces how far she can get at the selected time. The dot previews a route."
+  },
+  {
+    "cue": "schedule",
+    "caption": "After the pass, the crew heads west in schedule A. In B, the crew tackles East Ramp."
+  },
+  {
+    "cue": "restore",
+    "caption": "At 8:25, Maya has a clear route on the right. The original crew still needs to return to East Ramp."
+  },
+  {
+    "cue": "history",
+    "caption": "Look at the gap in the first timeline. Maya got five minutes of access, then lost it for twenty."
+  },
+  {
+    "cue": "trade",
+    "caption": "The new plan makes her wait longer for that first opening. But it gives her lasting access ten minutes earlier."
+  },
+  {
+    "cue": "finish",
+    "caption": "At 8:40, both maps have two open routes. If we only checked the final map, we’d miss the difference."
+  },
+  {
+    "cue": "metric",
+    "caption": "AfterPlow counts every minute each journey is blocked. Two routes blocked for five minutes add up to ten disconnected journey-minutes."
+  },
+  {
+    "cue": "difference",
+    "caption": "Under the original plan, Maya’s route is blocked for thirty minutes. West Stop is blocked for twenty-five. Together, that’s fifty-five."
+  },
+  {
+    "cue": "improvement",
+    "caption": "Reversing the order cuts disruption to thirty-five and saves a return trip. This metric measures simulated route availability."
+  },
+  {
+    "cue": "manual",
+    "caption": "Let’s edit the second slot. What happens if the crew skips East Ramp entirely?"
+  },
+  {
+    "cue": "cost",
+    "caption": "Now only one route is open at the end. Even with time to spare, Maya has no way through."
+  },
+  {
+    "cue": "suggest",
+    "caption": "Suggest schedule evaluates every assignment. Three choices in each of three slots give us twenty-seven possible plans."
+  },
+  {
+    "cue": "apply",
+    "caption": "Here’s the proposed order and its impact on Maya’s route. Let’s apply it."
+  },
+  {
+    "cue": "west",
+    "caption": "What if the plow deposits snow on West Ramp instead? Now the optimizer recommends East first. The original schedule matches its disruption score."
+  },
+  {
+    "cue": "both",
+    "caption": "With snow on both ramps, changing the order alone can’t prevent another blockage. The score stays tied."
+  },
+  {
+    "cue": "reset",
+    "caption": "Reset brings back the original storm. We can rewind and inspect either crossing."
+  },
+  {
+    "cue": "tech",
+    "caption": "AfterPlow uses React, TypeScript and Vite. Each event updates a graph of sidewalks, crossings and ramps."
+  },
+  {
+    "cue": "graph",
+    "caption": "The engine searches outward from the warming center to find which starting points are still connected."
+  },
+  {
+    "cue": "assumptions",
+    "caption": "This simulation uses explicit snow placement rules. Real deployment would require local crew times and field observations."
+  },
+  {
+    "cue": "credits",
+    "caption": "The entrant chose the scenario and comparison goals. OpenAI Codex generated the implementation, tests and walkthrough. The narration is synthetic."
+  },
+  {
+    "cue": "close",
+    "caption": "A crew can finish its job and still leave someone stranded. After the plow passes, can Maya get there?"
+  }
+]

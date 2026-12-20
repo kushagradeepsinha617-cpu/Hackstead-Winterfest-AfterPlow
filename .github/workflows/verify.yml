@@ -2,6 +2,7 @@ name: Verify AfterPlow
 on:
   push:
     branches: [main]
+    paths-ignore: ['demo/**', '.github/workflows/demo.yml', '**.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,14 +21,6 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npx playwright test
-      - name: Capture rendered app for visual review
-        if: always()
-        run: |
-          for width in 320; do
-            if [ -f "artifacts/view-$width.jpg" ]; then
-              base64 -w 3000 "artifacts/view-$width.jpg" | sed "s/^/SHOT$width|/"
-            fi
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
