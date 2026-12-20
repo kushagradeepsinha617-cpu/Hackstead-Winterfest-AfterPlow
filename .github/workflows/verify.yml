@@ -34,6 +34,8 @@ jobs:
           path: dist
   publish:
     needs: verify
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     if: github.ref == 'refs/heads/main'
     permissions:
       pages: write
@@ -55,3 +57,25 @@ jobs:
           test -n "$entry"
           curl --fail --silent --show-error --retry 5 --retry-all-errors "$SITE${entry#./}" -o client.js
           grep -q 'Compare clearing schedules' client.js
+  live-check:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit firefox
+      - name: Test the published URL in three independent browsers
+        env:
+          AFTERPLOW_URL: ${{ needs.publish.outputs.url }}
+        run: npx playwright test --workers=1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: published-browser-failures
+          path: test-results/

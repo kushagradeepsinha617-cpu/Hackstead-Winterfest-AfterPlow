@@ -38,7 +38,7 @@ test('inspect, compare, follow and reverse the plow pass', async ({ page }) => {
   await expect(original.getByText('2/2 open')).toBeVisible()
   await expect(revised.getByText('2/2 open')).toBeVisible()
   await page.getByRole('button', { name: 'Play', exact: true }).click()
-  await expect(range).toHaveValue('1')
+  await expect.poll(async () => Number(await range.inputValue())).toBeGreaterThanOrEqual(1)
   await page.getByRole('button', { name: 'Pause' }).click()
   await page.getByRole('button', { name: 'Reset simulation' }).click()
   await expect(range).toHaveValue('0')

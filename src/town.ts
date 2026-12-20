@@ -192,7 +192,10 @@ export function renderScene(canvas: HTMLCanvasElement, result: Result, time: num
   c.drawImage(staticLayer.get(canvas)!, 0, 0, width, height)
   const state = frameAt(result, time)
   const active = crewAt(result, time)
-  const x = 38 + (time / plow) * (crossings.east - 38)
+  const crossing = result.deposit === 'west' ? crossings.west : crossings.east
+  const x = time <= plow
+    ? 38 + time / plow * (crossing - 38)
+    : crossing + (time - plow) * 32
   if (state.road) box(c, 0, 153, width, 54, '#637788')
   else box(c, 0, 153, x, 54, '#8195a6')
   line(c, [[0, 180], [660, 180]], '#ffedb8', 2, [13, 11])

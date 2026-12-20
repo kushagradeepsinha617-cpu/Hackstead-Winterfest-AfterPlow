@@ -8,9 +8,15 @@ export default defineConfig({
   use: {
     baseURL,
     viewport: { width: 1440, height: 960 },
-    channel: process.env.CI ? 'chrome' : undefined,
     screenshot: 'only-on-failure',
   },
+  projects: [
+    { name: 'Chromium', use: { browserName: 'chromium', channel: process.env.CI ? 'chrome' : undefined } },
+    ...(process.env.AFTERPLOW_URL ? [
+      { name: 'WebKit', use: { browserName: 'webkit' as const } },
+      { name: 'Firefox', use: { browserName: 'firefox' as const } },
+    ] : []),
+  ],
   webServer: process.env.AFTERPLOW_URL ? undefined : {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,

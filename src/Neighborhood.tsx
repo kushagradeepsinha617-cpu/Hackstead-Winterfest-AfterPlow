@@ -47,7 +47,7 @@ export function Neighborhood({ letter, result, time, follow, suggested, inspect 
         <span className="poi center"><Flame aria-hidden="true"/>Warming center</span>
         {follow && <span key={frame.connected.east ? 'open' : 'closed'} aria-hidden="true"
           className={'tracer ' + (frame.connected.east ? 'full-trip' : 'to-crossing')}/>}
-        <span className="street" style={{left: time < 5 ? '50%' : '11%'}}>{frame.road ? 'ROAD CLEAR' : 'MAIN ST'}</span>
+        <span className="street" style={{left: time < (result.deposit === 'west' ? 14 : 5) ? '50%' : '11%'}}>{frame.road ? 'ROAD CLEAR' : 'MAIN ST'}</span>
         {(['east', 'west'] as Ramp[]).map(route =>
           <div key={route} className={follow && route === 'west' ? 'dim' : ''}>
             <button className={'poi origin ' + route} onClick={() => inspect(route)}
