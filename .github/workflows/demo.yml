@@ -30,3 +30,42 @@ jobs:
           name: narration
           path: artifacts/
           retention-days: 3
+  record:
+    needs: narrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: narration
+          path: artifacts
+      - name: Build AfterPlow and prepare the audio
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          npm ci --no-audit --no-fund
+          npm run build
+          tempo=$(cat artifacts/tempo.txt)
+          ffmpeg -loglevel error -i artifacts/raw.wav -af "atempo=$tempo,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 48000 artifacts/voice.wav
+      - name: Capture the walkthrough with the production app
+        run: node demo/record.mjs
+      - name: Validate the picture, soundtrack, duration and captions
+        run: |
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of json artifacts/AfterPlow.mp4 > artifacts/report.json
+          cat artifacts/report.json
+          node -e "const {streams:s}=require('./artifacts/report.json'); if (s.length !== 2 || s[0].codec_name !== 'h264' || s[1].codec_name !== 'aac' || s[0].duration < 180 || s[0].duration > 300 || Math.abs(s[0].duration-s[1].duration) > 1) throw Error('Invalid demo')"
+          for second in 2 60 125 170 228; do
+            ffmpeg -loglevel error -ss "$second" -i artifacts/AfterPlow.mp4 -frames:v 1 -vf scale=960:-1 -q:v 3 "artifacts/frame$second.jpg"
+            base64 -w 3000 "artifacts/frame$second.jpg" | sed "s/^/SHOT$second|/"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AfterPlow-demo
+          path: artifacts/AfterPlow.mp4
+          compression-level: 0
