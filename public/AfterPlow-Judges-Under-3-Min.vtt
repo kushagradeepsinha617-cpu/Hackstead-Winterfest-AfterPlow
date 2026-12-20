@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.733
+The road is clear. So why can’t
+Maya get to the warming center?
+
+00:00:04.733 --> 00:00:08.567
+Maya uses a wheelchair.
+Her apartment has lost heat.
+
+00:00:08.567 --> 00:00:12.400
+To reach the warming center,
+she needs East Ramp.
+
+00:00:12.400 --> 00:00:16.133
+AfterPlow lets coordinators
+test the order of work.
+
+00:00:16.133 --> 00:00:20.800
+Here’s the same fictional neighborhood
+and the same storm, twice.
+
+00:00:20.800 --> 00:00:27.600
+One plow clears Main Street at 8:15. One
+sidewalk crew needs ten minutes per ramp.
+
+00:00:27.600 --> 00:00:34.133
+Schedule A starts at East Ramp. Schedule
+B starts at West Ramp by the bus stop.
+
+00:00:34.133 --> 00:00:40.533
+At 8:10, Maya can get through on the left.
+On the right, West Stop has a clear route.
+
+00:00:40.533 --> 00:00:43.866
+Watch the orange truck.
+It clears the road and
+
+00:00:43.866 --> 00:00:47.199
+pushes a bank of snow right across the ramp.
+
+00:00:47.199 --> 00:00:51.460
+Maya’s route closes again.
+On the left, both journeys are blocked.
+
+00:00:51.460 --> 00:00:55.333
+On the right, the bus stop
+still has a connection.
+
+00:00:55.333 --> 00:01:01.866
+Follow Maya traces how far she can get at
+the selected time. The dot previews a route.
+
+00:01:01.867 --> 00:01:05.834
+At 8:25, Maya has a clear
+route on the right.
+
+00:01:05.834 --> 00:01:09.800
+The original crew still
+needs to return to East Ramp.
+
+00:01:09.800 --> 00:01:13.870
+The new plan makes her wait
+longer for that first opening.
+
+00:01:13.870 --> 00:01:17.200
+But it gives her lasting
+access ten minutes earlier.
+
+00:01:17.200 --> 00:01:20.400
+At 8:40, both maps have two open routes.
+
+00:01:20.400 --> 00:01:24.800
+If we only checked the final map,
+we’d miss the difference.
+
+00:01:24.800 --> 00:01:28.400
+AfterPlow counts every minute
+each journey is blocked.
+
+00:01:28.400 --> 00:01:33.800
+Two routes blocked for five minutes add
+up to ten disconnected journey-minutes.
+
+00:01:33.800 --> 00:01:39.933
+Reversing the order cuts disruption
+to thirty-five and saves a return trip.
+
+00:01:39.933 --> 00:01:43.000
+This metric measures
+simulated route availability.
+
+00:01:43.000 --> 00:01:48.733
+Let’s edit the second slot. What happens
+if the crew skips East Ramp entirely?
+
+00:01:48.733 --> 00:01:55.733
+Now only one route is open at the end. Even
+with time to spare, Maya has no way through.
+
+00:01:55.733 --> 00:01:58.321
+Suggest schedule evaluates every assignment.
+
+00:01:58.321 --> 00:02:04.533
+Three choices in each of three slots
+give us twenty-seven possible plans.
+
+00:02:04.533 --> 00:02:10.133
+Here’s the proposed order and its
+impact on Maya’s route. Let’s apply it.
+
+00:02:10.133 --> 00:02:13.133
+AfterPlow uses React, TypeScript and Vite.
+
+00:02:13.133 --> 00:02:18.133
+Each event updates a graph
+of sidewalks, crossings and ramps.
+
+00:02:18.133 --> 00:02:21.400
+The engine searches outward
+from the warming center
+
+00:02:21.400 --> 00:02:24.666
+to find which starting
+points are still connected.
+
+00:02:24.666 --> 00:02:28.564
+This simulation uses explicit
+snow placement rules.
+
+00:02:28.564 --> 00:02:34.133
+Real deployment would require local
+crew times and field observations.
+
+00:02:34.133 --> 00:02:40.036
+The entrant chose the scenario
+and comparison goals. OpenAI Codex generated
+
+00:02:40.036 --> 00:02:44.866
+the implementation, tests and walkthrough.
+The narration is synthetic.
+
+00:02:44.866 --> 00:02:49.073
+A crew can finish its job
+and still leave someone stranded.
+
+00:02:49.073 --> 00:02:52.133
+After the plow passes, can Maya get there?
