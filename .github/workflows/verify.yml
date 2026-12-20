@@ -17,7 +17,5 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npx tsc --noEmit
-      - name: Report dependency versions for reproducible installs
-        run: node -e "const lock = JSON.stringify(require('./package-lock.json')); for(let i = 0; i < lock.length; i += 3000) console.log('LOCKPART|' + lock.slice(i,i+3000))"
