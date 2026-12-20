@@ -2,6 +2,8 @@
 
 **The road is clear. Is the route?**
 
+[Open the live simulator](https://kushagradeepsinha617-cpu.github.io/Hackstead-Winterfest-AfterPlow/)
+
 AfterPlow is a winter response simulator built for Hackstead Winterfest. Compare two clearing schedules in the same fictional neighborhood and see when Maya can reach a warming center after a plow buries a recently cleared curb ramp.
 
 ## Try it locally

@@ -23,7 +23,7 @@ jobs:
       - name: Capture rendered app for visual review
         if: always()
         run: |
-          for width in 1440 320 follow; do
+          for width in 320; do
             if [ -f "artifacts/view-$width.jpg" ]; then
               base64 -w 3000 "artifacts/view-$width.jpg" | sed "s/^/SHOT$width|/"
             fi
@@ -53,3 +53,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public entry and bundled assets
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$SITE" > page.html
+          entry=$(grep -oE 'src="[^"]+\.js"' page.html | head -1 | cut -d'"' -f2)
+          test -n "$entry"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$SITE${entry#./}" -o client.js
+          grep -q 'Compare clearing schedules' client.js

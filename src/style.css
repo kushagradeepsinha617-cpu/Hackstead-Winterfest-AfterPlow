@@ -305,3 +305,13 @@ dialog::backdrop { background: #0c213b91; }
   .street { font-size: 7px; padding-inline: 2px; }
 }
 .trace-key { margin-bottom: 14px; color: #1552ad; font-size: 14px; font-weight: 550; }
+@media (max-width: 370px) {
+  .timeline { padding-inline: 9px; gap: 4px; grid-template-columns: auto minmax(0,1fr) auto; }
+  .transport { gap: 0; }
+  .transport button { min-width: 25px; }
+  .clock { min-width: 0; font-size: 18px; }
+  .playback { gap: 2px; padding: 0; }
+  .playback select { width: 56px; padding-inline: 2px; }
+  .restart { min-width: 27px; }
+  .scrub { min-width: 0; }
+}

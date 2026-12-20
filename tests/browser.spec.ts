@@ -80,6 +80,14 @@ for (const width of [320, 390, 768, 1440]) {
     await openApp(page)
     const size = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, view: innerWidth }))
     expect(size.content).toBeLessThanOrEqual(size.view)
+    const contained = await page.locator('.timeline').evaluate(timeline => {
+      const box = timeline.getBoundingClientRect()
+      return [...timeline.querySelectorAll('input, button, select')].every(control => {
+        const bounds = control.getBoundingClientRect()
+        return bounds.left >= box.left && bounds.right <= box.right
+      })
+    })
+    expect(contained).toBeTruthy()
     await page.screenshot({ path: 'artifacts/view-' + width + '.jpg', type: 'jpeg', quality: 84, fullPage: true })
     await page.getByRole('button', { name: 'Edit schedule' }).click()
     await expect(page.locator('#edit-title')).toBeInViewport()
